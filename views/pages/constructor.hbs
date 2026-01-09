@@ -1,0 +1,100 @@
+<section class="constructor">
+    <div class="constructor__intro">
+        <h1>Конструктор песни</h1>
+        <p>Заполните параметры, чтобы мы создали песню с вашим смыслом.</p>
+    </div>
+
+    <div class="constructor__steps">
+        <div class="step-indicator">
+            <span class="step-indicator__dot is-active" data-step="1">1</span>
+            <span class="step-indicator__dot" data-step="2">2</span>
+            <span class="step-indicator__dot" data-step="3">3</span>
+        </div>
+
+        <form id="constructor-form" class="form-card">
+            <div class="form-step is-active" data-step="1">
+                <div class="form-grid">
+                    <label>
+                        Имя получателя
+                        <input type="text" name="recipient_name" required>
+                    </label>
+                    <label>
+                        Пол
+                        <select name="recipient_gender" required>
+                            <option value="">Выберите</option>
+                            <option value="female">Женский</option>
+                            <option value="male">Мужской</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </label>
+                    <label>
+                        Возраст
+                        <input type="number" name="recipient_age" min="1" max="120">
+                    </label>
+                    <label>
+                        Повод
+                        <select name="occasion" required>
+                            <option value="">Выберите</option>
+                            {{#each occasions}}
+                                <option value="{{this}}">{{this}}</option>
+                            {{/each}}
+                        </select>
+                    </label>
+                    <label>
+                        Стиль
+                        <select name="song_style" required>
+                            <option value="">Выберите</option>
+                            {{#each songStyles}}
+                                <option value="{{this}}">{{this}}</option>
+                            {{/each}}
+                        </select>
+                    </label>
+                    <label>
+                        Настроение
+                        <select name="song_mood" required>
+                            <option value="">Выберите</option>
+                            {{#each songMoods}}
+                                <option value="{{this}}">{{this}}</option>
+                            {{/each}}
+                        </select>
+                    </label>
+                </div>
+                <label class="full">
+                    Дополнительные детали
+                    <textarea name="additional_details" rows="4" placeholder="Сюжеты, события, любимые фразы"></textarea>
+                </label>
+                <label class="full">
+                    Telegram (ник без @)
+                    <input type="text" name="telegram_username" placeholder="username">
+                </label>
+                <button class="btn btn--primary" type="submit">Получить номер заказа</button>
+            </div>
+
+            <div class="form-step" data-step="2">
+                <h2>Ваш номер заказа: <span id="order-number">-</span></h2>
+                <p>Оставьте номер телефона. Он нужен, чтобы подтвердить заказ.</p>
+                <label class="full">
+                    Номер телефона
+                    <input type="tel" name="customer_phone" placeholder="+7 999 000 00 00" required>
+                </label>
+                <button class="btn btn--primary" type="button" id="confirm-phone">Подтвердить заказ</button>
+                <button class="btn btn--ghost" type="button" id="back-to-step-1">Назад</button>
+            </div>
+
+            <div class="form-step" data-step="3">
+                <h2>Заказ принят</h2>
+                <p>Мы уже в работе. Чтобы получить уведомление, напишите боту:</p>
+                <div class="telegram-block">
+                    <p>Откройте Telegram и отправьте:</p>
+                    <code id="telegram-command">/start</code>
+                </div>
+                {{#if telegramBot}}
+                    <a class="btn btn--ghost" href="https://t.me/{{telegramBot}}" target="_blank">Открыть Telegram-бота</a>
+                {{/if}}
+                <a class="btn btn--primary" href="/">Вернуться на главную</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script src="/js/constructor.js"></script>

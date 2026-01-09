@@ -1,0 +1,41 @@
+<section class="admin">
+    <a class="link-back" href="/admin">Назад к списку</a>
+    <h1>Заказ {{order.order_number}}</h1>
+    <div class="order-card">
+        <div>
+            <h3>Получатель</h3>
+            <p>{{order.recipient_name}}</p>
+            <p>Пол: {{order.recipient_gender}}</p>
+            <p>Возраст: {{order.recipient_age}}</p>
+        </div>
+        <div>
+            <h3>Параметры</h3>
+            <p>Повод: {{order.occasion}}</p>
+            <p>Стиль: {{order.song_style}}</p>
+            <p>Настроение: {{order.song_mood}}</p>
+        </div>
+        <div>
+            <h3>Контакты</h3>
+            <p>Телефон: {{order.customer_phone}}</p>
+            <p>Telegram: {{order.telegram_username}}</p>
+            <p>Chat ID: {{order.telegram_chat_id}}</p>
+        </div>
+    </div>
+    <div class="order-card">
+        <h3>Дополнительные детали</h3>
+        <p>{{order.additional_details}}</p>
+        <p>Статус: {{statusLabel order.status}}</p>
+        <p>Создан: {{formatDate order.created_at}}</p>
+    </div>
+    <div class="order-card">
+        <h3>Аудиофайл</h3>
+        {{#if order.audio_path}}
+            <a href="{{order.audio_path}}" target="_blank">Открыть файл</a>
+        {{else}}
+            <form action="/admin/orders/{{order.id}}/audio" method="post" enctype="multipart/form-data">
+                <input type="file" name="audio" accept="audio/*" required>
+                <button type="submit" class="btn btn--primary">Загрузить</button>
+            </form>
+        {{/if}}
+    </div>
+</section>

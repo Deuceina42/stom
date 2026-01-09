@@ -1,0 +1,40 @@
+<section class="admin">
+    <div class="admin__header">
+        <h1>Заказы</h1>
+        <p>Всего: {{orders.length}}</p>
+    </div>
+
+    {{#if orders.length}}
+        <div class="admin__table">
+            <div class="admin__row admin__row--head">
+                <span>Номер</span>
+                <span>Получатель</span>
+                <span>Статус</span>
+                <span>Телефон</span>
+                <span>Telegram</span>
+                <span>Файл</span>
+            </div>
+            {{#each orders}}
+                <div class="admin__row">
+                    <span><a href="/admin/orders/{{id}}">{{order_number}}</a></span>
+                    <span>{{recipient_name}}</span>
+                    <span>{{statusLabel status}}</span>
+                    <span>{{customer_phone}}</span>
+                    <span>{{telegram_username}}</span>
+                    <span>
+                        {{#if audio_path}}
+                            <a href="{{audio_path}}" target="_blank">Слушать</a>
+                        {{else}}
+                            <form action="/admin/orders/{{id}}/audio" method="post" enctype="multipart/form-data">
+                                <input type="file" name="audio" accept="audio/*" required>
+                                <button type="submit" class="btn btn--small">Загрузить</button>
+                            </form>
+                        {{/if}}
+                    </span>
+                </div>
+            {{/each}}
+        </div>
+    {{else}}
+        <p>Пока нет заказов.</p>
+    {{/if}}
+</section>
